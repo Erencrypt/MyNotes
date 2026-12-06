@@ -146,6 +146,15 @@ namespace MyNotes.Data.Services
                 .ToListAsync();
         }
 
+        public async Task<List<Note>> GetAllNotesForPlainTextMigrationAsync()
+        {
+            await using var context = await _contextFactory.CreateDbContextAsync();
+            return await context.Notes
+                .IgnoreQueryFilters()
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
         public async Task SetPlainTextsAsync(IReadOnlyDictionary<Guid, string> plainTexts)
         {
             if (plainTexts.Count == 0)

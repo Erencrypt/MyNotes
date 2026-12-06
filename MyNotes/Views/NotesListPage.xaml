@@ -16,65 +16,68 @@
         <helpers:DateTimeConverter x:Key="DateTimeConverter"/>
     </Page.Resources>
 
-    <Grid x:Name="ContentArea" Width="auto">
-        <RelativePanel Width="auto" Height="auto" HorizontalAlignment="Stretch">
+    <Grid x:Name="ContentArea"
+          Width="auto">
+        <RelativePanel Width="auto"
+                       Height="auto"
+                       HorizontalAlignment="Stretch">
             <Grid x:Name="topPanel"
-                RelativePanel.AlignRightWithPanel="True"
-                RelativePanel.AlignLeftWithPanel="True"
-                RelativePanel.AlignTopWithPanel="True">
+                  RelativePanel.AlignRightWithPanel="True"
+                  RelativePanel.AlignLeftWithPanel="True"
+                  RelativePanel.AlignTopWithPanel="True">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="pageHeaderText" 
+                <TextBlock x:Name="pageHeaderText"
                            l:Uids.Uid="Notes_PageHeader"
-                           Grid.Row="0" Grid.Column="0" 
+                           Grid.Row="0"
+                        Grid.Column="0"
                            VerticalAlignment="Center"
                            FontWeight="SemiBold"
-                           FontSize="24"
-                           >
-                    
+                           FontSize="24">
+
                 </TextBlock>
                 <AutoSuggestBox Name="NotesSearch"
-                     TextChanged="NotesSearch_TextChanged"
-                     QueryIcon="Find"
-                     Margin="0,0,0,0"
-                     Width="200"
-                     Grid.Row="0"
-                                Grid.Column="1"
-                     />
+                                TextChanged="NotesSearch_TextChanged"
+                                QueryIcon="Find"
+                                Margin="0,0,0,0"
+                                Width="200"
+                                Grid.Row="0"
+                                Grid.Column="1"/>
 
             </Grid>
-            <ListView Width="auto" Name="LstNotes" DoubleTapped="LstNotes_DoubleTapped"
-                SelectionChanged="LstNotes_SelectionChanged"
-                CornerRadius="4"
-                RelativePanel.AlignLeftWithPanel="True"
-                RelativePanel.AlignRightWithPanel="True"
-                RelativePanel.AlignTopWithPanel="True"
-                RelativePanel.AlignBottomWithPanel="True"
-                BorderThickness="1"
-                BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
-                Margin="0,48,0,64"
-                ItemsSource="{Binding Notes}">
+            <ListView Width="auto"
+                      Name="LstNotes"
+                      DoubleTapped="LstNotes_DoubleTapped"
+                      SelectionChanged="LstNotes_SelectionChanged"
+                      CornerRadius="4"
+                      RelativePanel.AlignLeftWithPanel="True"
+                      RelativePanel.AlignRightWithPanel="True"
+                      RelativePanel.AlignTopWithPanel="True"
+                      RelativePanel.AlignBottomWithPanel="True"
+                      BorderThickness="1"
+                      BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
+                      Margin="0,48,0,64"
+                      ItemsSource="{Binding Notes}">
                 <ListView.Header>
                     <Grid  BorderThickness="0,0,0,1"
                            BorderBrush="{ThemeResource AccentFillColorSecondaryBrush}"
                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
                            CornerRadius="4,4,0,0"
-                          Padding="12,4" 
-                          >
+                           Padding="12,4">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" 
+                        <TextBlock Grid.Column="0"
                                    l:Uids.Uid="Notes_ListHeader"
-                                   FontWeight="SemiBold" 
+                                   FontWeight="SemiBold"
                                    VerticalAlignment="Center"/>
                         <TextBlock Grid.Column="1"
                                    l:Uids.Uid="Notes_ListDate"
-                                   FontWeight="SemiBold" 
-                                   HorizontalAlignment="Right" 
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Right"
                                    VerticalAlignment="Center"/>
                     </Grid>
                 </ListView.Header>
@@ -89,7 +92,8 @@
                 </ListView.ItemContainerTransitions>
                 <ListView.ItemTemplate>
                     <DataTemplate>
-                        <Grid BorderThickness="0,0,0,1" BorderBrush="{ThemeResource ControlFillColorDefaultBrush}">
+                        <Grid BorderThickness="0,0,0,1"
+                              BorderBrush="{ThemeResource ControlFillColorDefaultBrush}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
@@ -101,80 +105,85 @@
                                 <ColumnDefinition Width="90"/>
                             </Grid.ColumnDefinitions>
                             <FontIcon Glyph="&#xE8A5;"
-                                Grid.RowSpan="2"
-                                FontSize="24"
-                                Margin="0,0,-2,0"
-                                VerticalAlignment="Center"
-                                HorizontalAlignment="Center"/>
+                                      Grid.RowSpan="2"
+                                      FontSize="24"
+                                      Margin="0,0,-2,0"
+                                      VerticalAlignment="Center"
+                                      HorizontalAlignment="Center"/>
                             <FontIcon Glyph="&#xEDAC;"
-                                Grid.RowSpan="2"
-                                Foreground="{ThemeResource AccentFillColorTertiaryBrush}"
-                                Visibility="{Binding HasReminders}"
-                                FontSize="16"
-                                Width="16" Height="16"
-                                VerticalAlignment="Top"
-                                HorizontalAlignment="Left"
-                                Margin="-8,8,0,0"/>
+                                      Grid.RowSpan="2"
+                                      Foreground="{ThemeResource AccentFillColorTertiaryBrush}"
+                                      Visibility="{Binding HasReminders}"
+                                      FontSize="16"
+                                      Width="16"
+                                      Height="16"
+                                      VerticalAlignment="Top"
+                                      HorizontalAlignment="Left"
+                                      Margin="-8,8,0,0"/>
                             <TextBlock Grid.Column="1"
-                                 Text="{Binding Title}"
-                                 Style="{ThemeResource BaseTextBlockStyle}"
-                                 Margin="12,6,0,0"/>
+                                       Text="{Binding Title}"
+                                       Style="{ThemeResource BaseTextBlockStyle}"
+                                       Margin="12,6,0,0"/>
                             <TextBlock Grid.Column="1"
-                                 Grid.Row="1"
-                                 Opacity="0.8"
-                                 Text="{Binding PlainText}"
-                                 Style="{ThemeResource BodyTextBlockStyle}"
-                                 Height="18"
-                                 Margin="12,0,0,6"/>
+                                       Grid.Row="1"
+                                       Opacity="0.8"
+                                       Text="{Binding PlainText}"
+                                       Style="{ThemeResource BodyTextBlockStyle}"
+                                       TextWrapping="Wrap"
+                                       MaxLines="1"
+                                       TextTrimming="CharacterEllipsis"
+                                       Height="18"
+                                       Margin="12,0,0,6"/>
                             <TextBlock Grid.Column="2"
-                                 Grid.RowSpan="2"
-                                 Opacity="0.8"
-                                 HorizontalAlignment="Right"
-                                 TextAlignment="Right"
-                                 VerticalAlignment="Center"
-                                 Text="{Binding UpdatedAt, Converter={StaticResource DateTimeConverter}}"
-                                 Style="{ThemeResource BaseTextBlockStyle}"
-                                 Margin="12,0,0,0"/>
+                                       Grid.RowSpan="2"
+                                       Opacity="0.8"
+                                       HorizontalAlignment="Right"
+                                       TextAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding UpdatedAt, Converter={StaticResource DateTimeConverter}}"
+                                       Style="{ThemeResource BaseTextBlockStyle}"
+                                       Margin="12,0,0,0"/>
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
             <TextBlock Name="EmptyText"
                        l:Uids.Uid="Notes_EmptyText"
-                FontWeight="SemiLight"
-                Visibility="Collapsed"
-                Margin="0,128,0,0"
-                FontSize="16"    
-                HorizontalAlignment="Center"
-                RelativePanel.AlignLeftWithPanel="True"
-                RelativePanel.AlignRightWithPanel="True"
-                    />
-            <Button 
-             Name="newNote"
-             RelativePanel.AlignBottomWithPanel="True"
-             RelativePanel.LeftOf="deleteNote"
-             MinWidth="250"
-             Width="auto"
-             Margin="0,0,0,16"
-             Click="NewNote_Click"
-             Style="{StaticResource AccentButtonStyle}">
-                <FontIcon Glyph="&#xF8AA;" />
+                       FontWeight="SemiLight"
+                       Visibility="Collapsed"
+                       Margin="0,128,0,0"
+                       FontSize="16"
+                       HorizontalAlignment="Center"
+                       RelativePanel.AlignLeftWithPanel="True"
+                       RelativePanel.AlignRightWithPanel="True"/>
+            <Button
+                Name="newNote"
+                RelativePanel.AlignBottomWithPanel="True"
+                RelativePanel.LeftOf="deleteNote"
+                MinWidth="250"
+                Width="auto"
+                Margin="0,0,0,16"
+                Click="NewNote_Click"
+                Style="{StaticResource AccentButtonStyle}">
+                <FontIcon Glyph="&#xF8AA;"/>
             </Button>
-            <Button 
-             IsEnabled="False"
-             Name="deleteNote"
-             RelativePanel.AlignBottomWithPanel="True"
-             RelativePanel.AlignRightWithPanel="True"
-             Width="auto"
-             FocusVisualPrimaryBrush="Red"
-             Margin="16,0,0,16"
-         >
-                <FontIcon Glyph="&#xE74D;" />
+            <Button
+                IsEnabled="False"
+                Name="deleteNote"
+                RelativePanel.AlignBottomWithPanel="True"
+                RelativePanel.AlignRightWithPanel="True"
+                Width="auto"
+                FocusVisualPrimaryBrush="Red"
+                Margin="16,0,0,16">
+                <FontIcon Glyph="&#xE74D;"/>
                 <Button.Flyout>
                     <Flyout x:Name="DeleteFlyout">
                         <StackPanel MaxWidth="420">
-                            <TextBlock l:Uids.Uid="DeleteFlyout" Style="{ThemeResource BaseTextBlockStyle}" Margin="0,0,0,16" />
-                            <Button l:Uids.Uid="DeleteConfirm" Click="DeleteNote_Click"/>
+                            <TextBlock l:Uids.Uid="DeleteFlyout"
+                                       Style="{ThemeResource BaseTextBlockStyle}"
+                                       Margin="0,0,0,16"/>
+                            <Button l:Uids.Uid="DeleteConfirm"
+                                    Click="DeleteNote_Click"/>
                         </StackPanel>
                     </Flyout>
                 </Button.Flyout>

@@ -1,6 +1,5 @@
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml.Controls;
-using System.Text.RegularExpressions;
 
 namespace MyNotes.Helpers
 {
@@ -8,7 +7,7 @@ namespace MyNotes.Helpers
     /// Converts note content (RTF) to the plain text stored in <c>Note.PlainText</c>.
     /// Uses a RichEditBox for decoding, so it must run on the UI thread.
     /// </summary>
-    public static partial class RtfHelper
+    public static class RtfHelper
     {
         public static string ToPlainText(string? content)
         {
@@ -29,11 +28,12 @@ namespace MyNotes.Helpers
             return Normalize(plainText);
         }
 
-        /// <summary>Collapses line breaks and tabs to single spaces and trims.</summary>
+        /// <summary>Normalizes line endings and tabs while preserving paragraph breaks.</summary>
         public static string Normalize(string? text)
-            => LineBreakRegex().Replace(text ?? string.Empty, " ").Replace("\t", " ").Trim();
-
-        [GeneratedRegex(@"\r?\n\s*|\r\s*")]
-        private static partial Regex LineBreakRegex();
+            => (text ?? string.Empty)
+                .Replace("\r\n", "\n")
+                .Replace('\r', '\n')
+                .Replace('\t', ' ')
+                .Trim();
     }
 }

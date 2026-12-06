@@ -129,7 +129,7 @@ namespace MyNotes
             await InitializeLocalizer();
             TimeFormat = await SettingService.GetSettingAsync(DataKeys.HourFormat, TimeFormat.TwelveHour);
             // Must run before MainWindow is created: its constructor opens the notes list.
-            await FillMissingNotePlainTextAsync();
+            await UpdateNotePlainTextsAsync();
             // Must run before any window exists: accent colors are only read when brushes are created.
             var useSystemAccent = await SettingService.GetSettingAsync(DataKeys.UseSystemAccentColor, true);
             var customAccent = await SettingService.GetSettingAsync<string>(DataKeys.CustomAccentColor, null);
@@ -406,44 +406,43 @@ namespace MyNotes
 
         #region Database initialization
         /// <summary>
-        /// One-time fill of Note.PlainText for notes saved before the column existed (or imported
-        /// by the legacy migration tool). Runs on the UI thread because RTF decoding uses a RichEditBox.
-        /// After the first run there is nothing left to fill, so this is just one cheap query.
+        /// Rebuilds existing plain-text values once to preserve line breaks, then fills any missing
+        /// values on later launches. Runs on the UI thread because RTF decoding uses a RichEditBox.
         /// </summary>
-        /// Note: Remove after few versions
-        private async Task FillMissingNotePlainTextAsync()
+        private async Task UpdateNotePlainTextsAsync()
         {
             try
             {
                 var noteService = GetService<INoteService>();
-                var notes = await noteService.GetNotesMissingPlainTextAsync();
-                if (notes.Count == 0)
-                {
-                    return;
-                }
+                var plainTextVersion = await SettingService.GetSettingAsync<int>(DataKeys.PlainTextLineBreaksVersion, 0);
+                var isFullMigration = plainTextVersion < 1;
+                var notes = isFullMigration
+                    ? await noteService.GetAllNotesForPlainTextMigrationAsync()
+                    : await noteService.GetNotesMissingPlainTextAsync();
 
                 var plainTexts = new Dictionary<Guid, string>();
                 foreach (var note in notes)
                 {
                     try
                     {
-                        var plainText = RtfHelper.ToPlainText(note.Content);
-                        if (plainText.Length > 0)
-                        {
-                            plainTexts[note.Id] = plainText;
-                        }
+                        plainTexts[note.Id] = RtfHelper.ToPlainText(note.Content);
                     }
                     catch (Exception ex)
                     {
-                        LogWriter.Log($"Failed to convert note {note.Id} to plain text: {ex.Message}", LogWriter.LogLevel.Warning);
+                        throw new InvalidOperationException($"Failed to convert note {note.Id} to plain text.", ex);
                     }
                 }
 
                 await noteService.SetPlainTextsAsync(plainTexts);
+
+                if (isFullMigration)
+                {
+                    await SettingService.SetSettingAsync(DataKeys.PlainTextLineBreaksVersion, 1);
+                }
             }
             catch (Exception ex)
             {
-                LogWriter.Log($"Failed to fill note plain text: {ex}", LogWriter.LogLevel.Error);
+                LogWriter.Log($"Failed to update note plain text: {ex}", LogWriter.LogLevel.Error);
             }
         }
 

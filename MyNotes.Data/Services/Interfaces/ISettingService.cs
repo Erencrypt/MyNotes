@@ -23,5 +23,6 @@ namespace MyNotes.Data.Services.Interfaces
         public static string AlarmSoundLooping = "AlarmSoundLooping";
         public static string ReminderNotificationPriority = "ReminderNotificationPriority";
         public static string TrashRetentionDays = "TrashRetentionDays";
+        public static string PlainTextLineBreaksVersion = "PlainTextLineBreaksVersion";
     }
 }
