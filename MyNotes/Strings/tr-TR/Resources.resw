@@ -478,11 +478,11 @@
   <data name="NoteEditor_DeleteFlyout.Text" xml:space="preserve">
     <value>Bu notu silmek istediğinize emin misiniz?</value>
   </data>
-  <data name="MainWindow_MenuHeader.Content" xml:space="preserve">
-    <value>Sayfalar</value>
+  <data name="MainWindow_MenuHeader" xml:space="preserve">
+    <value>Pages</value>
   </data>
-  <data name="MainWindow_NotesItem.Content" xml:space="preserve">
-    <value>Notlar</value>
+  <data name="MainWindow_NotesItem" xml:space="preserve">
+    <value>Notes</value>
   </data>
   <data name="MainWindow_RemindersItem" xml:space="preserve">
     <value>Hatırlatıcılar</value>
