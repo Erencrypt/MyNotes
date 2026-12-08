@@ -478,10 +478,10 @@
   <data name="NoteEditor_DeleteFlyout.Text" xml:space="preserve">
     <value>Are you sure you want to delete this note?</value>
   </data>
-  <data name="MainWindow_MenuHeader.Content" xml:space="preserve">
+  <data name="MainWindow_MenuHeader" xml:space="preserve">
     <value>Pages</value>
   </data>
-  <data name="MainWindow_NotesItem.Content" xml:space="preserve">
+  <data name="MainWindow_NotesItem" xml:space="preserve">
     <value>Notes</value>
   </data>
   <data name="MainWindow_RemindersItem" xml:space="preserve">
